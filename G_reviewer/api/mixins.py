@@ -7,8 +7,8 @@ from User.models import User
 
 
 class ApiAuthMixin:
-    authentication_classes = (JSONWebTokenAuthentication, )
-    permission_classes = (IsAuthenticated, )
+    authentication_classes = (JSONWebTokenAuthentication,)
+    permission_classes = (IsAuthenticated,)
 
 
 class PublicApiMixin:

@@ -1,15 +1,12 @@
 import requests
 from typing import Dict, Any
-
 from django.conf import settings
 from django.http import HttpResponse
 from django.core.exceptions import ValidationError
-
 from rest_framework_jwt.settings import api_settings
 from rest_framework_jwt.compat import set_cookie_with_token
-
-from users.models import User
-from users.services import user_record_login
+from User.models import User
+from User.services import user_record_login
 
 
 GOOGLE_ID_TOKEN_INFO_URL = 'https://www.googleapis.com/oauth2/v3/tokeninfo'
@@ -60,7 +57,6 @@ def google_get_access_token(*, code: str, redirect_uri: str) -> str:
         'redirect_uri': redirect_uri,
         'grant_type': 'authorization_code'
     }
-
     response = requests.post(GOOGLE_ACCESS_TOKEN_OBTAIN_URL, data=data)
 
     if not response.ok:
