@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'corsheaders',
+    'drf_yasg',
     'rest_framework',
     'rest_framework.authtoken',
     'rest_framework_jwt',
@@ -78,7 +79,10 @@ TEMPLATES = [
         },
     },
 ]
-
+REST_FRAMEWORK = {
+    # ... (other settings)
+    'DEFAULT_SCHEMA_CLASS': 'rest_framework.schemas.coreapi.AutoSchema',
+}
 WSGI_APPLICATION = 'G_reviewer.wsgi.application'
 
 # Database
